@@ -1,0 +1,2568 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Analytics API",
+    "description": "API for analytics and dashboard services",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "paths": {
+    "/v1/analyze/proxy-performance/level-2": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate average response time",
+        "description": "Analyzes and evaluates average response time metrics for proxy performance at level 2.",
+        "operationId": "evaluateAverageResponseTime",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved average response time analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-1": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate traffic count vs error codes",
+        "description": "Analyzes traffic count metrics compared against error codes at developer level 1.",
+        "operationId": "evaluateTrafficCountVsErrorCodes",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved traffic vs error analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/target-performance/level-4": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate target request payload size",
+        "description": "Analyzes and evaluates target request payload size metrics at level 4.",
+        "operationId": "evaluateTargetRequestPayLoadSize",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved target payload size analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/proxy-performance/level-3": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate average response time at proxy",
+        "description": "Analyzes and evaluates average response time metrics at proxy level 3.",
+        "operationId": "evaluateAverageResponseTimeAtProxy",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved proxy response time analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/error-analysis/level-1": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Analyze total traffic vs errors",
+        "description": "Analyzes total traffic versus proxy errors and target errors at level 1.",
+        "operationId": "totalTrafficVsProxyErrorVsTargetError",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved error analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-3": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate traffic success vs error count by app",
+        "description": "Analyzes total traffic success versus error count grouped by application.",
+        "operationId": "evalTotalTrafficSucessVsErrorCountByApp",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved traffic success vs error analysis by app",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/target-performance/level-2": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate total error composition",
+        "description": "Analyzes and evaluates the composition of total errors at target level 2.",
+        "operationId": "evaluateTotalErrorComposition",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved total error composition analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-7": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate total success vs error at product vs app",
+        "description": "Analyzes total success versus error metrics comparing product and application levels.",
+        "operationId": "evalTotalSucessVsErrorAtProductVsApp",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved success vs error analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-2": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate avg response time vs avg request size",
+        "description": "Analyzes average total response time versus average request size metrics.",
+        "operationId": "evalAvgTotalResponseTimeVsAvgRequestSize",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved response time vs request size analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/target-performance/level-3": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate response time composition",
+        "description": "Analyzes and evaluates the composition of response time metrics at target level 3.",
+        "operationId": "evaluateResponseTimeComposition",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved response time composition analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-5": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate total success vs error at proxy level",
+        "description": "Analyzes total success versus error metrics at proxy level.",
+        "operationId": "evalTotalSucessVsErrorAtProxyLevel",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved proxy level success vs error analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-6": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate total success vs error at product",
+        "description": "Analyzes total success versus error metrics at product level.",
+        "operationId": "evalTotalSucessVsErrorAtProduct",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved product level success vs error analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/error-analysis/level-5": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Analyze error vs target name",
+        "description": "Analyzes error metrics grouped by target name at level 5.",
+        "operationId": "errorVsTargetName",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved error vs target name analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/dashboard/refresh/environments": {
+      "get": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Refresh environment list",
+        "description": "Refreshes and retrieves the latest list of environments.",
+        "operationId": "refreshEnvironments",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully refreshed environments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/dashboard/organisations": {
+      "get": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Get organizations list",
+        "description": "Retrieves a list of all available organizations.",
+        "operationId": "getOrganisationsList",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved organizations list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/dashboard/{org}/environments": {
+      "get": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Get environment list for organization",
+        "description": "Retrieves the list of environments available for a specific organization.",
+        "operationId": "getEnvListForOrganisation",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org",
+            "in": "path",
+            "required": true,
+            "description": "Organization name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved environment list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/dashboard/setup": {
+      "get": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Get dashboard details",
+        "description": "Retrieves the current dashboard configuration and setup details.",
+        "operationId": "getDashBoardDetails",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved dashboard details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Update dashboard setup",
+        "description": "Updates the dashboard configuration and setup details.",
+        "operationId": "updateDashBoardSetUp",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "description": "Password for authentication"
+                  },
+                  "logger": {
+                    "type": "object",
+                    "description": "Logger configuration",
+                    "properties": {
+                      "ROOT_LOGGER_NAME": {
+                        "type": "string",
+                        "description": "Root logger name"
+                      }
+                    }
+                  },
+                  "organizations": {
+                    "type": "array",
+                    "description": "List of organizations",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "environments": {
+                          "type": "array",
+                          "description": "List of environments",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Organization name"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Organization type"
+                        }
+                      }
+                    }
+                  },
+                  "userName": {
+                    "type": "string",
+                    "description": "Username for authentication"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully updated dashboard setup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Dashboard setup",
+        "description": "Initializes and configures the dashboard with specified setup parameters.",
+        "operationId": "dashBoardSetUp",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "description": "Password for authentication"
+                  },
+                  "logger": {
+                    "type": "object",
+                    "description": "Logger configuration",
+                    "properties": {
+                      "ROOT_LOGGER_NAME": {
+                        "type": "string",
+                        "description": "Root logger name"
+                      }
+                    }
+                  },
+                  "organizations": {
+                    "type": "array",
+                    "description": "List of organizations",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "environments": {
+                          "type": "array",
+                          "description": "List of environments",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Organization name"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Organization type"
+                        }
+                      }
+                    }
+                  },
+                  "userName": {
+                    "type": "string",
+                    "description": "Username for authentication"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully completed dashboard setup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/proxy-performance/level-4": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate traffic by proxy",
+        "description": "Analyzes and evaluates traffic metrics grouped by proxy at level 4.",
+        "operationId": "evaluateTrafficeByProxy",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved traffic by proxy analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/latency": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Latency analysis",
+        "description": "Performs latency analysis for specified environment and application.",
+        "operationId": "latencyAnalysis",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved latency analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/timeseries": {
+      "get": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Get dashboard time series data",
+        "description": "Retrieves time series data for dashboard visualization.",
+        "operationId": "getdashBoardTimeSeries",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org",
+            "in": "query",
+            "description": "Organization name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "env",
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Data type for time series",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved time series data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/target-performance/level-1": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate traffic by target",
+        "description": "Analyzes and evaluates traffic metrics grouped by target at level 1.",
+        "operationId": "evaluateTrafficeByTarget",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved traffic by target analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/dashboard": {
+      "get": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Get dashboard overview",
+        "description": "Retrieves the dashboard overview with key metrics and analytics data.",
+        "operationId": "getdashBoardOverview",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "org",
+            "in": "query",
+            "description": "Organization name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "env",
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Dashboard type",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved dashboard overview",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/error-analysis/level-4": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Analyze error vs proxy name",
+        "description": "Analyzes error metrics grouped by proxy name at level 4.",
+        "operationId": "errorVsProxyName",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved error vs proxy name analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/error-analysis/level-3": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Analyze target error vs response code",
+        "description": "Analyzes target error metrics versus response codes at level 3.",
+        "operationId": "targetErrorVsResponseCode",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved target error vs response code analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/error-analysis/level-2": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Analyze proxy error vs response code",
+        "description": "Analyzes proxy error metrics versus response codes at level 2.",
+        "operationId": "proxyErrorVsResponseCode",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved proxy error vs response code analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/proxy-performance/level-1": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate proxy performance",
+        "description": "Analyzes and evaluates proxy performance metrics at level 1.",
+        "operationId": "evaluateProxyPerformace",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved proxy performance analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-4": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate response time vs request size by app",
+        "description": "Analyzes average response time versus average request size metrics by application.",
+        "operationId": "evalAvgTotalResponseTimeVsAvgRequestSizeByApp",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved response time vs request size analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze/developer-analysis/level-8": {
+      "post": {
+        "tags": [
+          "AnalyticsService"
+        ],
+        "summary": "Evaluate response time vs request size by product",
+        "description": "Analyzes average response time versus average request size metrics by product.",
+        "operationId": "evalAvgTotalResponseTimeVsAvgRequestSizeByProduct",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "headers",
+            "in": "header",
+            "description": "Additional headers object",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "environment": {
+                    "type": "string",
+                    "description": "Environment name"
+                  },
+                  "orgName": {
+                    "type": "string",
+                    "description": "Organization name"
+                  },
+                  "appName": {
+                    "type": "string",
+                    "description": "Application name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Analysis type"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Product name"
+                  },
+                  "timeRange": {
+                    "type": "string",
+                    "description": "Time range for analysis"
+                  },
+                  "timeUnit": {
+                    "type": "string",
+                    "description": "Unit of time (e.g., minutes, hours, days)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved response time vs request size analysis by product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/generate-dashboard": {
+      "post": {
+        "tags": [
+          "DashboardService"
+        ],
+        "summary": "Generate dashboard",
+        "description": "Generates a new dashboard with the specified configuration.",
+        "operationId": "generateDashboard",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "header",
+            "description": "User ID for dashboard generation",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully generated dashboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analytics/workspace-dashboard": {
+      "get": {
+        "tags": [
+          "DashboardService"
+        ],
+        "summary": "Get workspace dashboard",
+        "description": "Retrieves the workspace dashboard for the authenticated user.",
+        "operationId": "getWorkspaceDashboard",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "description": "Interaction ID for tracking requests",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "description": "Session ID for user authentication",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "header",
+            "description": "User ID for workspace identification",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved workspace dashboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
