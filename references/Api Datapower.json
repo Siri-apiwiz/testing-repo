@@ -1,0 +1,931 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Api Datapower",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "paths": {
+    "/v1/datapower/proxies": {
+      "get": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "getProxy",
+        "parameters": [
+          {
+            "name": "proxyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pagesize",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "createProxy",
+        "parameters": [
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proxy"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datapower/proxies/{proxyId}": {
+      "put": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "updateProxy",
+        "parameters": [
+          {
+            "name": "proxyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proxy"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "deleteProxy",
+        "parameters": [
+          {
+            "name": "proxyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datapower/proxies/{proxyId}/generateProxy": {
+      "post": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "generateDatapowerProxy",
+        "parameters": [
+          {
+            "name": "proxyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "buildTemplateId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proxy"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datapower/proxies/search": {
+      "post": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "searchDatapowerProxy",
+        "parameters": [
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProxySearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datapower/import": {
+      "post": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "importDataExcel",
+        "parameters": [
+          {
+            "name": "interactionid",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "$ref": "#/components/schemas/MultipartFile"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datapower/proxies/promote": {
+      "post": {
+        "tags": [
+          "DatapowerService"
+        ],
+        "operationId": "promoteDatapowerProxy",
+        "parameters": [
+          {
+            "name": "JSESSIONID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromoteProxyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Policies": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Pipelines": {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stages"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "branchType": {
+            "type": "string"
+          }
+        }
+      },
+      "TestArtifact": {
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Metadata": {
+        "type": "object",
+        "properties": {
+          "teamOwner": {
+            "type": "string"
+          },
+          "interfaceType": {
+            "type": "string"
+          },
+          "proxyName": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "serviceName": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "ownerEmail": {
+            "type": "string"
+          }
+        }
+      },
+      "ScmHistory": {
+        "type": "object",
+        "properties": {
+          "pipelineName": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gitRepoName": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "gitPush": {
+            "type": "boolean"
+          },
+          "gitBranch": {
+            "type": "string"
+          },
+          "createdUser": {
+            "type": "string"
+          }
+        }
+      },
+      "PromoteProxyRequest": {
+        "type": "object",
+        "properties": {
+          "portfolio": {
+            "$ref": "#/components/schemas/ProxyPortfolio"
+          },
+          "scm": {
+            "$ref": "#/components/schemas/Scm"
+          }
+        }
+      },
+      "PolicyCategory": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Policies"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "XsdFiles": {
+        "type": "object",
+        "properties": {
+          "xsdLocation": {
+            "type": "string"
+          },
+          "xsdName": {
+            "type": "string"
+          }
+        }
+      },
+      "ApigeeConfig": {
+        "type": "object",
+        "properties": {
+          "proxyEndpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProxyEndpoints"
+            }
+          },
+          "designArtifacts": {
+            "$ref": "#/components/schemas/DesignArtifacts"
+          },
+          "metadata": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Metadata"
+            }
+          },
+          "scmConfig": {
+            "$ref": "#/components/schemas/ScmConfig"
+          },
+          "policyCategory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicyCategory"
+            }
+          },
+          "pipelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pipelines"
+            }
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Environments"
+            }
+          },
+          "targetEndpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TargetEndpoints"
+            }
+          },
+          "apigeeVirtualHosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Proxy": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "owner_email": {
+            "type": "string"
+          },
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "basePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "deprecate": {
+            "type": "boolean"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScmHistory"
+            }
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "buildTemplateId": {
+            "type": "string"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "apigeeConfig": {
+            "$ref": "#/components/schemas/ApigeeConfig"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "gwProvider": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "proxyVersion": {
+            "type": "string"
+          }
+        }
+      },
+      "MultipartFile": {
+        "type": "object",
+        "properties": {}
+      },
+      "ProxyProject": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "proxies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortfolioProxy"
+            }
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Swagger": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "oasVersion": {
+            "type": "string"
+          }
+        }
+      },
+      "ProxySearchRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "PortfolioProxy": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Testsuites": {
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "type": "string"
+          },
+          "testSuiteId": {
+            "type": "string"
+          }
+        }
+      },
+      "TargetEndpoints": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "refId": {
+            "type": "string"
+          }
+        }
+      },
+      "Stages": {
+        "type": "object",
+        "properties": {
+          "isSaaS": {
+            "type": "boolean"
+          },
+          "orgName": {
+            "type": "string"
+          },
+          "envName": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unitTests": {
+            "$ref": "#/components/schemas/UnitTests"
+          },
+          "codeCoverage": {
+            "$ref": "#/components/schemas/CodeCoverage"
+          },
+          "type": {
+            "type": "string"
+          },
+          "sequenceID": {
+            "type": "integer"
+          },
+          "orgId": {
+            "type": "string"
+          }
+        }
+      },
+      "DesignArtifacts": {
+        "type": "object",
+        "properties": {
+          "xsdFiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/XsdFiles"
+            }
+          },
+          "swaggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Swagger"
+            }
+          },
+          "wsdlFiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WsdlFiles"
+            }
+          }
+        }
+      },
+      "ScmConfig": {
+        "type": "object",
+        "properties": {
+          "repoName": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeCoverage": {
+        "type": "object",
+        "properties": {
+          "testArtifact": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestArtifact"
+            }
+          },
+          "artifactType": {
+            "type": "string"
+          },
+          "acceptance": {
+            "type": "integer"
+          },
+          "testArtifactType": {
+            "type": "string"
+          },
+          "testsuites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Testsuites"
+            }
+          },
+          "enabled": {
+            "type": "string"
+          }
+        }
+      },
+      "Environments": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "env": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "ProxyPortfolio": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProxyProject"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "UnitTests": {
+        "type": "object",
+        "properties": {
+          "testArtifact": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TestArtifact"
+            }
+          },
+          "artifactType": {
+            "type": "string"
+          },
+          "acceptance": {
+            "type": "integer"
+          },
+          "testArtifactType": {
+            "type": "string"
+          },
+          "testsuites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Testsuites"
+            }
+          },
+          "enabled": {
+            "type": "string"
+          }
+        }
+      },
+      "ProxyEndpoints": {
+        "type": "object",
+        "properties": {
+          "isSaaS": {
+            "type": "boolean"
+          },
+          "orgName": {
+            "type": "string"
+          },
+          "envName": {
+            "type": "string"
+          },
+          "proxyUrl": {
+            "type": "string"
+          },
+          "proxyEndpoint": {
+            "type": "string"
+          },
+          "orgId": {
+            "type": "string"
+          }
+        }
+      },
+      "Object": {
+        "type": "object"
+      },
+      "WsdlFiles": {
+        "type": "object",
+        "properties": {
+          "wsdlLocation": {
+            "type": "string"
+          },
+          "wsdlName": {
+            "type": "string"
+          }
+        }
+      },
+      "Scm": {
+        "type": "object",
+        "properties": {
+          "scmType": {
+            "type": "string"
+          },
+          "reponame": {
+            "type": "string"
+          },
+          "commitMessage": {
+            "type": "string"
+          },
+          "baseBranch": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "gitURL": {
+            "type": "string"
+          },
+          "destinationBranch": {
+            "type": "string"
+          },
+          "proxyId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

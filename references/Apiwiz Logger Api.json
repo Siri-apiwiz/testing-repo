@@ -1,0 +1,1699 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Apiwiz Logger Api",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "paths": {
+    "/v1/api-logger/alert/slack-channels": {
+      "get": {
+        "tags": [
+          "AlertService"
+        ],
+        "operationId": "getSlackChannels",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/alert/{alertId}": {
+      "get": {
+        "tags": [
+          "AlertService"
+        ],
+        "operationId": "getAlertById",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alertId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AlertService"
+        ],
+        "operationId": "updateAlertById",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alertId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Alert"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AlertService"
+        ],
+        "operationId": "deleteAlertById",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alertId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/alert": {
+      "get": {
+        "tags": [
+          "AlertService"
+        ],
+        "operationId": "getAllAlerts",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AlertService"
+        ],
+        "operationId": "createAlert",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Alert"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/query/{id}": {
+      "delete": {
+        "tags": [
+          "QueryService"
+        ],
+        "operationId": "deleteQuery",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/query": {
+      "get": {
+        "tags": [
+          "QueryService"
+        ],
+        "operationId": "getSavedQueries",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "QueryService"
+        ],
+        "operationId": "saveQuery",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/query/search/{id}": {
+      "get": {
+        "tags": [
+          "QueryService"
+        ],
+        "operationId": "getLogById",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "decrypt",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/query/search": {
+      "get": {
+        "tags": [
+          "QueryService"
+        ],
+        "operationId": "searchLogs",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTime",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "method",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resource",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "header",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "duration",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/stats/flattened-keys": {
+      "get": {
+        "tags": [
+          "StatsService"
+        ],
+        "operationId": "getFlattenedKeys",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asc",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/stats/flattened-keys/migrate": {
+      "post": {
+        "tags": [
+          "StatsService"
+        ],
+        "operationId": "migrateFlattenedKeys",
+        "parameters": [
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenant",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/stats/daily-stats": {
+      "get": {
+        "tags": [
+          "StatsService"
+        ],
+        "operationId": "getDailyStats",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/stats/dynamic": {
+      "get": {
+        "tags": [
+          "StatsService"
+        ],
+        "operationId": "getStats",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTime",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "method",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resource",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "header",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "duration",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "index-name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/index/{indexId}": {
+      "get": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "getIndexId",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indexId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogIndex"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "updateIndex",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indexId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogIndexDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogIndex"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "deleteIndex",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indexId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/index": {
+      "get": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "getAllIndexes",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LogIndex"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "createIndex",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogIndex"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogIndex"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/index/index-mapping": {
+      "get": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "fetchIndexMappings",
+        "parameters": [
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "createIndexMap",
+        "parameters": [
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoggerIndexMapping"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/index/generate-curl/{indexId}": {
+      "get": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "generateCurl",
+        "parameters": [
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indexId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogIngestionCurl"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api-logger/index/index-mapping/{id}": {
+      "delete": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "deleteIndexMapping",
+        "parameters": [
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "IndexService"
+        ],
+        "operationId": "updateIndexMapping",
+        "parameters": [
+          {
+            "name": "interactionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jsessionId",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoggerIndexMapping"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LogIndexDto": {
+        "type": "object",
+        "properties": {
+          "methodPath": {
+            "type": "string"
+          },
+          "traceIdPath": {
+            "type": "string"
+          },
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamDto"
+            }
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "resourcePath": {
+            "type": "string"
+          },
+          "responseTimeStampPath": {
+            "type": "string"
+          },
+          "requestTimeStampPath": {
+            "type": "string"
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "statusCodePath": {
+            "type": "string"
+          }
+        }
+      },
+      "LogIngestionCurl": {
+        "type": "object",
+        "properties": {
+          "curl": {
+            "type": "string"
+          },
+          "indexName": {
+            "type": "string"
+          },
+          "xClientSecret": {
+            "type": "string"
+          },
+          "xClientId": {
+            "type": "string"
+          }
+        }
+      },
+      "LogIndex": {
+        "type": "object",
+        "properties": {
+          "methodPath": {
+            "type": "string"
+          },
+          "traceIdPath": {
+            "type": "string"
+          },
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamDto"
+            }
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "indexName": {
+            "type": "string"
+          },
+          "resourcePath": {
+            "type": "string"
+          },
+          "responseTimeStampPath": {
+            "type": "string"
+          },
+          "requestTimeStampPath": {
+            "type": "string"
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "statusCodePath": {
+            "type": "string"
+          }
+        }
+      },
+      "AlertCondition": {
+        "type": "string",
+        "enum": [
+          "EQUAL_TO",
+          "GREATER_THAN",
+          "LESSER_THAN",
+          "GREATER_THAN_EQUAL_TO",
+          "LESSER_THAN_EQUAL_TO"
+        ]
+      },
+      "LogQuery": {
+        "type": "object",
+        "properties": {
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "method": {
+            "type": "string"
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "indexName": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "eventTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "startTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          }
+        }
+      },
+      "Alert": {
+        "type": "object",
+        "properties": {
+          "occurrences": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "emailIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "query": {
+            "$ref": "#/components/schemas/LogQueryDto"
+          },
+          "description": {
+            "type": "string"
+          },
+          "index": {
+            "type": "string"
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "windowSize": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "slackChannels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "teamsChannels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "expiry": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string"
+          },
+          "alertCondition": {
+            "$ref": "#/components/schemas/AlertCondition"
+          }
+        }
+      },
+      "LoggerIndexMapping": {
+        "type": "object",
+        "properties": {
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "index": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "TeamDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "LogQueryDto": {
+        "type": "object",
+        "properties": {
+          "modifiedUserName": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "interactionid": {
+            "type": "string"
+          },
+          "cts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "method": {
+            "type": "string"
+          },
+          "jsessionid": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "mts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdUserName": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "eventTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "startTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}
